@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detektif Veteriner: Meja Investigasi &amp; Mini-Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desk-backdrop" aria-hidden="true"></div>
+
+  <!-- Top Lab Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-home" class="brand-btn" type="button" title="Kembali ke Papan Kasus">
+        <span class="brand-badge">🐾</span>
+        <span>
+          <strong class="brand-title">Detektif Veteriner</strong>
+          <small class="brand-sub">Meja Investigasi &amp; Mini-Lab Virologi</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-stats">
+      <div class="stat-pill stat-pink" title="Total Skor Investigasi">
+        <span class="stat-icon">⭐</span>
+        <div>
+          <small>Skor</small>
+          <strong id="hud-score">0</strong>
+        </div>
+      </div>
+      <div class="stat-pill stat-mint" title="Kasus Selesai">
+        <span class="stat-icon">🗂️</span>
+        <div>
+          <small>Stage</small>
+          <strong id="hud-stages">0/8</strong>
+        </div>
+      </div>
+      <div class="stat-pill stat-yellow" title="Streak Langkah Sempurna">
+        <span class="stat-icon">🔥</span>
+        <div>
+          <small>Streak</small>
+          <strong id="hud-streak">0</strong>
+        </div>
+      </div>
+      <button id="btn-pocketbook" class="btn-pocketbook" type="button">
+        <span>📒</span> Buku Saku Detektif
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- SCREEN 1: HOME / CASE BOARD -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-desk">
+        <div class="hero-detective-wrap">
+          <div id="hero-svg-slot" class="detective-avatar-box"></div>
+        </div>
+        <div class="hero-copy">
+          <div class="hero-tag">🔍 Divisi Virologi &amp; Penyakit Infeksius Veteriner</div>
+          <h1>Meja Investigasi &amp; Mini-Lab</h1>
+          <ul class="hero-bullets">
+            <li>Pecahkan <strong>8 kasus wabah</strong> bersama <strong>Detektif Dr. Pipi</strong> dengan 4 mekanik berbeda di tiap stage:</li>
+            <li><strong>Pemula:</strong> 🔍 Kumpulkan kartu bukti agen | <strong>Menengah:</strong> 🧪 Rakit protokol Mini-Lab</li>
+            <li><strong>Mahir:</strong> 🧬 Cocokkan hasil lab &amp; DDx | <strong>Master:</strong> 🛡️ Audit protokol krisis &amp; biosafety</li>
+          </ul>
+          <div class="hero-actions">
+            <button id="btn-start-next" class="btn btn-primary" type="button">
+              <span>🧪</span> Mulai / Lanjutkan Investigasi
+            </button>
+            <button id="btn-open-book-hero" class="btn btn-secondary" type="button">
+              <span>📒</span> Buku Saku Perbandingan
+            </button>
+            <button id="btn-view-cert" class="btn btn-lavender" type="button">
+              <span>🎓</span> Rapor &amp; Gelar
+            </button>
+          </div>
+          <div class="hero-options">
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggle-unlock-all" />
+              <span>Mode Belajar Bebas (Buka semua 8 Stage)</span>
+            </label>
+            <button id="btn-reset-progress" class="btn-link-danger" type="button">Reset Progres</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Papan Berkas 8 Kasus Wabah</h2>
+          <p>Semua 8 materi memiliki 4 misi interaktif berjenjang (Pemula → Menengah → Mahir → Master)</p>
+        </div>
+        <div class="legend-pills">
+          <span class="tier-badge tier-pemula">1. Pemula (Bukti)</span>
+          <span class="tier-badge tier-menengah">2. Menengah (Mini-Lab)</span>
+          <span class="tier-badge tier-mahir">3. Mahir (Matriks DDx)</span>
+          <span class="tier-badge tier-master">4. Master (Audit Krisis)</span>
+        </div>
+      </div>
+
+      <div id="stage-grid" class="stage-grid"></div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE INVESTIGATION -->
+    <section id="screen-play" class="screen">
+      <div class="play-header-bar">
+        <button id="btn-back-map" class="btn btn-ghost" type="button">← Papan Kasus</button>
+        <div class="stage-progress-wrap">
+          <div class="stage-crumb">
+            <span id="play-stage-num" class="stage-chip">Stage 1</span>
+            <h2 id="play-stage-title">Judul Kasus</h2>
+          </div>
+          <div id="tier-stepper" class="tier-stepper"></div>
+        </div>
+      </div>
+
+      <div class="investigation-layout">
+        <!-- Left Column: Mini-Lab Case Dossier + Detective Guide -->
+        <aside class="dossier-column">
+          <div class="dossier-card">
+            <div class="dossier-pin" aria-hidden="true">📌</div>
+            <div class="dossier-head">
+              <span class="dossier-label">BERKAS KASUS (POIN KUNCI)</span>
+              <span id="dossier-species" class="species-tag">Spesies</span>
+            </div>
+            <h3 id="dossier-case-name" class="dossier-title">Kasus</h3>
+
+            <div class="clue-block clue-cream">
+              <h4>📋 Laporan Lapangan</h4>
+              <ul id="clue-field" class="clue-list"></ul>
+            </div>
+            <div class="clue-block clue-blue">
+              <h4>🩺 Klinis &amp; Patologi</h4>
+              <ul id="clue-clinical" class="clue-list"></ul>
+            </div>
+            <div class="clue-block clue-mint">
+              <h4>🔬 Petunjuk Lab &amp; Epidemiologi</h4>
+              <ul id="clue-lab" class="clue-list"></ul>
+            </div>
+          </div>
+
+          <div class="detective-companion-card">
+            <div id="play-svg-slot" class="companion-svg-slot"></div>
+            <div class="speech-bubble">
+              <div class="speech-meta">
+                <strong>Dr. Pipi • Detektif Veteriner</strong>
+                <span id="companion-mood-tag" class="mood-tag">Siap Menganalisis</span>
+              </div>
+              <p id="companion-text">Ikuti misi investigasi di panel kanan!</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Dynamic Interactive Workbench -->
+        <section class="workbench-column">
+          <div class="question-card">
+            <div class="question-top">
+              <span id="q-tier-badge" class="tier-badge tier-pemula">Pemula</span>
+              <span id="q-step-focus" class="step-focus-tag">Misi 1</span>
+              <span id="q-points-tag" class="points-tag">+100 pts</span>
+            </div>
+
+            <h3 id="q-prompt" class="question-prompt">Instruksi misi</h3>
+
+            <!-- Interactive Mechanic Container -->
+            <div id="mechanic-stage" class="mechanic-stage"></div>
+
+            <!-- Action Submit Row -->
+            <div id="submit-row" class="submit-row">
+              <span id="submit-hint" class="submit-hint">Lengkapi pilihan Anda lalu periksa hasil.</span>
+              <button id="btn-submit-step" class="btn btn-primary" type="button" disabled>
+                Periksa Hasil 🔍
+              </button>
+            </div>
+
+            <!-- Explanation Box (shown after checking) -->
+            <div id="feedback-panel" class="feedback-panel hidden">
+              <div class="feedback-header">
+                <span id="feedback-badge" class="feedback-badge">Tepat!</span>
+                <strong id="feedback-title">Ringkasan Bukti Lab</strong>
+              </div>
+              <div id="lab-readout-box" class="lab-readout-box hidden"></div>
+              <ul id="feedback-bullets" class="feedback-bullets"></ul>
+              <div class="feedback-actions">
+                <button id="btn-next-step" class="btn btn-primary" type="button">
+                  Lanjut ke Misi Berikutnya →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: STAGE SUMMARY -->
+    <section id="screen-stage-summary" class="screen">
+      <div class="summary-card">
+        <div class="stamp-ribbon" id="summary-stamp">KASUS TERPECAHKAN</div>
+        <div class="summary-top">
+          <div id="summary-svg-slot" class="summary-svg-slot"></div>
+          <div>
+            <span id="summary-stage-pill" class="stage-chip">Stage 1</span>
+            <h2 id="summary-title">Ringkasan Kasus</h2>
+            <p id="summary-subtitle">Evaluasi performa di 4 tingkat kesulitan</p>
+          </div>
+        </div>
+
+        <div id="summary-tier-grid" class="summary-tier-grid"></div>
+
+        <div class="summary-takeaway">
+          <h4>💡 Poin Hafalan Cepat Kasus Ini</h4>
+          <ul id="summary-takeaways"></ul>
+        </div>
+
+        <div class="summary-actions">
+          <button id="btn-summary-home" class="btn btn-secondary" type="button">Papan Kasus</button>
+          <button id="btn-summary-retry" class="btn btn-lavender" type="button">Ulangi Stage Ini</button>
+          <button id="btn-summary-next" class="btn btn-primary" type="button">Lanjut Stage Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: FINAL GRADUATION / REPORT CARD -->
+    <section id="screen-graduation" class="screen">
+      <div class="cert-card">
+        <div class="cert-border-inner">
+          <div class="cert-header">
+            <span class="cert-seal">🏅</span>
+            <span class="cert-eyebrow">AKADEMI DETEKTIF VETERINER &amp; MINI-LAB VIROLOGI</span>
+            <h2>Rapor &amp; Gelar Kelulusan</h2>
+          </div>
+
+          <div class="cert-hero">
+            <div id="cert-svg-slot" class="cert-svg-slot"></div>
+            <div class="cert-rank-info">
+              <small>Gelar Detektif Saat Ini:</small>
+              <h3 id="cert-rank-title">Detektif Pemula</h3>
+              <p id="cert-rank-desc"></p>
+              <div class="cert-metrics">
+                <div class="metric-box">
+                  <span>Total Skor</span>
+                  <strong id="cert-score">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span>Akurasi Total</span>
+                  <strong id="cert-accuracy">0%</strong>
+                </div>
+                <div class="metric-box">
+                  <span>Stage Selesai</span>
+                  <strong id="cert-stages-done">0 / 8</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-breakdown">
+            <h4>📊 Penguasaan Per Tingkat Kesulitan (Semua Materi)</h4>
+            <div id="cert-tier-bars" class="cert-tier-bars"></div>
+            <h4>🗂️ Rapor Per Stage Materi</h4>
+            <div id="cert-stage-list" class="cert-stage-list"></div>
+          </div>
+
+          <div class="summary-actions">
+            <button id="btn-cert-home" class="btn btn-secondary" type="button">← Kembali ke Papan Kasus</button>
+            <button id="btn-cert-book" class="btn btn-lavender" type="button">📒 Buka Buku Saku</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: BUKU SAKU DETEKTIF -->
+  <div id="pocketbook-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pocketbook-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">REFERENSI CEPAT MINI-LAB</span>
+          <h2 id="pocketbook-title">📒 Buku Saku Detektif Veteriner</h2>
+        </div>
+        <button id="btn-close-pocketbook" class="modal-close" type="button" aria-label="Tutup Buku Saku">✕</button>
+      </div>
+
+      <div class="pocketbook-toolbar">
+        <div class="pocket-tabs" role="tablist">
+          <button class="pocket-tab active" data-tab="overview" type="button">Tabel Induk 8 Penyakit</button>
+          <button class="pocket-tab" data-tab="diagnostics" type="button">Uji Lab &amp; Interpretasi</button>
+          <button class="pocket-tab" data-tab="ddx" type="button">Diagnosis Banding</button>
+          <button class="pocket-tab" data-tab="situasi" type="button">Situasi 2025–2026 &amp; Biosafety</button>
+        </div>
+        <input id="pocket-search" class="pocket-search" type="search" placeholder="Cari virus, vektor, uji lab..." />
+      </div>
+
+      <div id="pocketbook-content" class="pocketbook-content"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
